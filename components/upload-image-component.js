@@ -19,7 +19,7 @@ export function renderUploadImageComponent({ element, onImageUrlChange }) {
 
   /**
    * Функция рендеринга компонента.
-   * Отображает интерфейс компонента в зависимости от состояния: 
+   * Отображает интерфейс компонента в зависимости от состояния:
    * либо форма выбора файла, либо превью загруженного изображения с кнопкой замены.
    */
   const render = () => {
@@ -55,13 +55,20 @@ export function renderUploadImageComponent({ element, onImageUrlChange }) {
         const labelEl = document.querySelector(".file-upload-label");
         labelEl.setAttribute("disabled", true);
         labelEl.textContent = "Загружаю файл...";
-        
+
         // Загружаем изображение с помощью API
-        uploadImage({ file }).then(({ fileUrl }) => {
-          imageUrl = fileUrl; // Сохраняем URL загруженного изображения
-          onImageUrlChange(imageUrl); // Уведомляем о изменении URL изображения
-          render(); // Перерисовываем компонент с новым состоянием
-        });
+        uploadImage({ file })
+          .then((fileUrl) => {
+            imageUrl = fileUrl; // Сохраняем URL загруженного изображения
+            onImageUrlChange(imageUrl); // Уведомляем о изменении URL изображения
+            render(); // Перерисовываем компонент с новым состоянием
+          })
+          .catch((error) => {
+            console.error("Ошибка при загрузке файла:", error);
+            alert("Не удалось загрузить фото. Попробуйте еще раз.");
+            labelEl.removeAttribute("disabled");
+            labelEl.textContent = "Выберите фото";
+          });
       }
     });
 

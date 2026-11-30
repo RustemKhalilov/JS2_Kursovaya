@@ -38,6 +38,24 @@
   text-align: right;
 }
 
+.post_body {
+  display: flex;
+  justify-content: space-around;
+  border: 5px solid #442b80;
+  border-radius: 8px;
+  flex-wrap: wrap;
+}
+
+.post_info,
+.post__description {
+  padding-left: 30px;
+  padding-right: 30px;
+  max-width: 160px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-around;
+}
+
 .posts {
   display: flex;
   flex-direction: column;
@@ -48,10 +66,11 @@
 
 .post-header {
   display: flex;
-  flex-direction: row;
+  flex-direction: column;
   align-items: center;
   margin-bottom: 10px;
   cursor: pointer;
+  height: 60px;
 }
 
 .post-header__user-image {
@@ -63,24 +82,22 @@
 }
 
 .post-image-container {
-  margin-left: -20px;
-  margin-right: -20px;
-  height: 500px;
+  height: 400px;
   display: flex;
   justify-content: center;
   background-color: #e0e0e0;
+  overflow: hidden; /* чтобы увеличение не вылезало за рамки */
 }
 
 .post-image {
   width: 100%;
   height: 100%;
-  max-width: 500px;
   object-fit: cover;
 }
 
 .post-likes {
   display: flex;
-  flex-direction: row;
+  flex-direction: column;
   align-items: center;
 }
 
@@ -101,6 +118,7 @@
   font-size: 14px;
   line-height: 18px;
   margin-top: 5px;
+  margin-bottom: 20px;
 }
 
 .post-date {
@@ -141,6 +159,12 @@
   background-image: url("data:image/svg+xml,%3Csvg id='Layer_1' data-name='Layer 1' xmlns='http://www.w3.org/2000/svg' viewBox='0 0 122.88 122.88'%3E%3Ctitle%3Eadd%3C/title%3E%3Cpath d='M61.44,0A61.46,61.46,0,1,1,18,18,61.25,61.25,0,0,1,61.44,0ZM88.6,56.82v9.24a4,4,0,0,1-4,4H70V84.62a4,4,0,0,1-4,4H56.82a4,4,0,0,1-4-4V70H38.26a4,4,0,0,1-4-4V56.82a4,4,0,0,1,4-4H52.84V38.26a4,4,0,0,1,4-4h9.24a4,4,0,0,1,4,4V52.84H84.62a4,4,0,0,1,4,4Zm8.83-31.37a50.92,50.92,0,1,0,14.9,36,50.78,50.78,0,0,0-14.9-36Z'/%3E%3C/svg%3E");
   height: 30px;
   width: 30px;
+  transition: transform 0.2s ease;
+  cursor: pointer;
+}
+
+.add-or-login-button:hover .add-post-sign {
+  transform: scale(1.03);
 }
 
 .form {
@@ -195,4 +219,32 @@
   box-sizing: border-box;
   width: 100%;
   text-align: center;
+}
+
+/* Аватар в шапке поста */
+.post-header__user-image {
+  transition: transform 0.2s ease;
+}
+
+.post-header:hover .post-header__user-image {
+  transform: scale(1.03);
+}
+
+/* Сердечко (лайк) */
+.like-button img {
+  display: block;
+  transition: transform 0.2s ease;
+}
+
+.like-button:hover img {
+  transform: scale(1.03);
+}
+
+/* Картинка поста */
+.post-image {
+  transition: transform 0.2s ease;
+}
+
+.post-image-container:hover .post-image {
+  transform: scale(1.03);
 }
