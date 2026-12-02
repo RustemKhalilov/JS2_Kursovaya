@@ -1,5 +1,5 @@
-import { renderHeaderComponent } from "./header-component.js";
 import { uploadImage } from "../api.js"; // Импортируем функцию загрузки
+import { escapeHtml } from "../helpers.js";
 
 export function renderAddPostPageComponent({ appEl, onAddPostClick }) {
   const appHtml = `
@@ -24,9 +24,9 @@ export function renderAddPostPageComponent({ appEl, onAddPostClick }) {
   `;
 
   appEl.innerHTML = appHtml;
-  renderHeaderComponent({
-    element: document.querySelector(".header-container"),
-  });
+  // renderHeaderComponent({
+  //   element: document.querySelector(".header-container"),
+  // });
 
   const addButton = document.getElementById("add-button");
 
@@ -34,7 +34,7 @@ export function renderAddPostPageComponent({ appEl, onAddPostClick }) {
     const descriptionInput = document.getElementById("description-input");
     const imageInput = document.getElementById("image-input");
 
-    const description = descriptionInput.value.trim();
+    const description = escapeHtml(descriptionInput.value.trim());
     const file = imageInput.files[0]; // Получаем выбранный файл
 
     if (!description || !file) {
